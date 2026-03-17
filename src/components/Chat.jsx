@@ -3,7 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { io } from 'socket.io-client';
 import axios from 'axios';
 
-const socket = io('http://localhost:5000'); 
+// ✅ CORRECT
+const socket = io(import.meta.env.VITE_BACKEND_URL);
 
 function Chat() {
   const { roomId } = useParams();
@@ -102,7 +103,7 @@ function Chat() {
     
     setIsSummarizing(true);
     try {
-      const res = await axios.post('http://localhost:5000/summarize-chat', { messages });
+      const res = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/summarize-chat`, { messages });
       setSummary(res.data.summary);
     } catch (error) {
       console.error("Error summarizing:", error);

@@ -10,8 +10,8 @@ function Dashboard() {
 
   const generateLink = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/generate-room');
-      const newLink = `http://localhost:5173/chat/${res.data.roomId}`;
+      const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/generate-room`);
+      const newLink = `${window.location.origin}/chat/${res.data.roomId}`;
       setLink(newLink);
     } catch (error) {
       console.error('Error generating link', error);
